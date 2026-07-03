@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>팀 할일 앱 — 하이브리드 시안</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Georgia:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-primary: #10B981;
+      --amber-secondary: #F59E0B;
+      --gray-tertiary: #6B7280;
+      --pink-accent: #EC4899;
+      --bg-white: #FFFFFF;
+      --bg-light: #F3F4F6;
+      --text-dark: #1F2937;
+      --text-muted: #6B7280;
+      --border-light: #E5E7EB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-light);
+      padding: 40px 20px;
+      color: var(--text-dark);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-family: 'Georgia', serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .subtitle strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* 메인 preview 섹션 */
+    .main-preview {
+      background: var(--bg-white);
+      border-radius: 12px;
+      padding: 0;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .hybrid-screen {
+      padding: 32px;
+      min-height: 600px;
+      background: var(--bg-white);
+    }
+
+    /* 헤더 */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .app-header h2 {
+      font-family: 'Georgia', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-header-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* 목표 섹션 */
+    .goal-section {
+      background: var(--bg-light);
+      padding: 18px;
+      border-left: 5px solid var(--green-primary);
+      margin-bottom: 28px;
+      border-radius: 6px;
+    }
+
+    .goal-title {
+      font-family: 'Georgia', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .goal-progress-bar {
+      height: 8px;
+      background: var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .goal-progress {
+      height: 100%;
+      width: 47%;
+      background: var(--green-primary);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .goal-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* 칸반 보드 */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .column {
+      background: var(--bg-light);
+      border-radius: 8px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .column-header {
+      padding: 16px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--bg-white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .column:nth-child(1) .column-header {
+      background: var(--gray-tertiary);
+    }
+
+    .column:nth-child(2) .column-header {
+      background: var(--amber-secondary);
+      color: var(--text-dark);
+    }
+
+    .column:nth-child(3) .column-header {
+      background: var(--green-primary);
+    }
+
+    .cards-container {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 300px;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 12px;
+      cursor: pointer;
+      border: 1px solid var(--border-light);
+      transition: all 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-color: var(--amber-secondary);
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .card-reactions {
+      display: flex;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    /* 통계 섹션 */
+    .stats-section {
+      background: var(--bg-light);
+      padding: 20px;
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-white);
+      padding: 14px;
+      border-radius: 6px;
+      text-align: center;
+      border: 1px solid var(--border-light);
+    }
+
+    .stat-number {
+      font-family: 'Georgia', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* 특징 섹션 */
+    .features-section {
+      background: var(--bg-white);
+      border-radius: 12px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .features-title {
+      font-family: 'Georgia', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      padding: 16px;
+      background: var(--bg-light);
+      border-radius: 6px;
+      border-left: 4px solid var(--pink-accent);
+    }
+
+    .feature-title {
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .feature-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* 반응형 */
+    @media (max-width: 1024px) {
+      .kanban-board {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hybrid-screen {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      .app-header h2 {
+        font-size: 24px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎯 하이브리드 시안 (최종)</h1>
+      <div class="subtitle">
+        <p><strong>Warm의 명랑한 색상</strong> (초록+황금+핑크) +</p>
+        <p><strong>Studio의 정보 구조</strong> (Georgia serif, 명확한 계층) +</p>
+        <p><strong>Focus의 모바일 최적화</strong> (터치 친화, 한 손 조작)</p>
+      </div>
+    </header>
+
+    <!-- 메인 앱 화면 -->
+    <div class="main-preview">
+      <div class="hybrid-screen">
+        <!-- 헤더 -->
+        <div class="app-header">
+          <h2>🚀 팀의 할일</h2>
+          <div class="app-header-meta">
+            <div>Monday, July 3, 2026</div>
+            <div>Team Lead</div>
+          </div>
+        </div>
+
+        <!-- 팀 목표 -->
+        <div class="goal-section">
+          <div class="goal-title">📊 이번 주 팀 목표: 30개 완료</div>
+          <div class="goal-progress-bar">
+            <div class="goal-progress"></div>
+          </div>
+          <div class="goal-meta">14/30 완료 · 마감까지 3일 · 화이팅! 💪</div>
+        </div>
+
+        <!-- 칸반 보드 -->
+        <div class="kanban-board">
+          <!-- 할 일 컬럼 -->
+          <div class="column">
+            <div class="column-header">📋 할 일 (5)</div>
+            <div class="cards-container">
+              <div class="card">
+                <div class="card-title">프로젝트 A 요구사항</div>
+                <div class="card-meta">2026-07-07 · 팀장</div>
+                <div class="card-reactions">👀</div>
+              </div>
+              <div class="card">
+                <div class="card-title">급한 버그 대응</div>
+                <div class="card-meta">2026-07-04 · 높음</div>
+                <div class="card-reactions">👍 🔥</div>
+              </div>
+              <div class="card">
+                <div class="card-title">성능 최적화</div>
+                <div class="card-meta">2026-07-08</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 진행 중 컬럼 -->
+          <div class="column">
+            <div class="column-header">⏳ 진행 중 (3)</div>
+            <div class="cards-container">
+              <div class="card">
+                <div class="card-title">DB 성능 최적화</div>
+                <div class="card-meta">김개발 · 50% 진행</div>
+                <div class="card-reactions">💪 🚀</div>
+              </div>
+              <div class="card">
+                <div class="card-title">UI 컴포넌트</div>
+                <div class="card-meta">이디자인 · 시작함</div>
+                <div class="card-reactions">😍 👍</div>
+              </div>
+              <div class="card">
+                <div class="card-title">API 통합</div>
+                <div class="card-meta">박개발 · 30%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 완료 컬럼 -->
+          <div class="column">
+            <div class="column-header">✅ 완료 (6)</div>
+            <div class="cards-container">
+              <div class="card">
+                <div class="card-title">로그인 기능</div>
+                <div class="card-meta">지난주</div>
+                <div class="card-reactions">🎉 👍 💪 👏</div>
+              </div>
+              <div class="card">
+                <div class="card-title">API 연동 완료</div>
+                <div class="card-meta">지난주</div>
+                <div class="card-reactions">🚀 완벽!</div>
+              </div>
+              <div class="card">
+                <div class="card-title">문서화</div>
+                <div class="card-meta">지난주</div>
+                <div class="card-reactions">✨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 통계 -->
+        <div class="stats-section">
+          <div class="stat-card">
+            <div class="stat-number">14</div>
+            <div class="stat-label">이번 주 완료</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">8</div>
+            <div class="stat-label">진행 중</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">5</div>
+            <div class="stat-label">할 일</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">0</div>
+            <div class="stat-label">마감 지남</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 특징 섹션 -->
+    <div class="features-section">
+      <div class="features-title">✨ 하이브리드의 특징</div>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-title">🎨 Warm의 색상</div>
+          <div class="feature-desc">
+            초록(완료) + 황금(진행) + 핑크(팀협업)로 명랑하고 따뜻한 분위기. 팀의 즐거움 극대화.
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-title">📐 Studio의 구조</div>
+          <div class="feature-desc">
+            Georgia serif 헤더로 distinctive함. 명확한 정보 계층과 메타정보(JetBrains Mono)로 전문성.
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-title">📱 Focus의 모바일</div>
+          <div class="feature-desc">
+            터치 버튼 크기 최적화, 한 손 조작 가능, 반응형 레이아웃으로 모든 기기에서 빠름.
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-title">👥 팀 협업 중심</div>
+          <div class="feature-desc">
+            격려 리액션(이모지), 팀 목표 진행률, 완료 통계로 팀의 성취감 극대화.
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-title">✅ 명확한 상태</div>
+          <div class="feature-desc">
+            3개 컬럼(할일 · 진행중 · 완료)으로 상태가 즉시 보임. 진행률 바로 목표 명확화.
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-title">🎯 팀 리더 & 팀원</div>
+          <div class="feature-desc">
+            팀 리더는 대시보드로 전체 상황 파악. 팀원은 자신의 할일에 집중 가능. 모두 만족.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

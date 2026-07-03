@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>팀 할일 앱 — 새로운 디자인 3가지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fafafa;
+      padding: 40px 20px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .intro {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 50px;
+      line-height: 1.8;
+    }
+
+    /* 시안별 섹션 */
+    .mockup-section {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 50px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .mockup-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .mockup-subtitle {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+      font-size: 11px;
+    }
+
+    .spec {
+      padding: 10px;
+      background: #f5f5f5;
+      border-radius: 6px;
+    }
+
+    .spec strong {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .spec span {
+      color: #666;
+    }
+
+    .preview {
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    /* ===== 시안 1: MINIMAL (Dark Mode) ===== */
+    .minimal-preview {
+      background: #1a1a1a;
+      border: 2px solid #fff;
+      padding: 28px;
+      min-height: 450px;
+    }
+
+    .minimal-header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid #fff;
+    }
+
+    .minimal-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+
+    .minimal-meta {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .minimal-goal {
+      margin-bottom: 28px;
+      padding: 16px;
+      border: 2px solid #ff6b9d;
+      background: #262626;
+    }
+
+    .minimal-goal-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #ff6b9d;
+    }
+
+    .minimal-goal-bar {
+      height: 4px;
+      background: #ff6b9d;
+      width: 47%;
+      margin-bottom: 8px;
+    }
+
+    .minimal-goal-meta {
+      font-size: 11px;
+      color: #aaa;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .minimal-kanban {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .minimal-column {
+      border: 2px solid;
+      padding: 0;
+    }
+
+    .minimal-column:nth-child(1) {
+      border-color: #5b9ef5;
+    }
+
+    .minimal-column:nth-child(2) {
+      border-color: #ffc14d;
+    }
+
+    .minimal-column:nth-child(3) {
+      border-color: #52d273;
+    }
+
+    .minimal-column-header {
+      padding: 12px;
+      color: #1a1a1a;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .minimal-column:nth-child(1) .minimal-column-header {
+      background: #5b9ef5;
+    }
+
+    .minimal-column:nth-child(2) .minimal-column-header {
+      background: #ffc14d;
+    }
+
+    .minimal-column:nth-child(3) .minimal-column-header {
+      background: #52d273;
+    }
+
+    .minimal-cards {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 200px;
+      background: #262626;
+    }
+
+    .minimal-card {
+      padding: 10px;
+      border: 1px solid #444;
+      background: #1a1a1a;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #ddd;
+    }
+
+    .minimal-card:hover {
+      border: 2px solid #fff;
+      background: #2d2d2d;
+    }
+
+    /* ===== 시안 2: BOLD ===== */
+    .bold-preview {
+      background: #0f172a;
+      padding: 28px;
+      min-height: 450px;
+      color: white;
+    }
+
+    .bold-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid #ff6b35;
+    }
+
+    .bold-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .bold-emoji {
+      font-size: 32px;
+    }
+
+    .bold-meta {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .bold-goal {
+      background: rgba(255, 107, 53, 0.15);
+      border-left: 4px solid #ff6b35;
+      padding: 16px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+    }
+
+    .bold-goal-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ff6b35;
+      margin-bottom: 10px;
+    }
+
+    .bold-goal-bar {
+      height: 6px;
+      background: #334155;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .bold-goal-progress {
+      height: 100%;
+      width: 47%;
+      background: #ff6b35;
+    }
+
+    .bold-goal-meta {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .bold-kanban {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .bold-column {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #334155;
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bold-column-header {
+      padding: 14px;
+      background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+      color: white;
+      font-weight: 700;
+      font-size: 12px;
+      border-bottom: 1px solid #ff6b35;
+    }
+
+    .bold-column:nth-child(2) .bold-column-header {
+      background: linear-gradient(135deg, #ffd60a 0%, #ffc300 100%);
+      color: #0f172a;
+    }
+
+    .bold-column:nth-child(3) .bold-column-header {
+      background: linear-gradient(135deg, #4ecca3 0%, #52b788 100%);
+      color: white;
+    }
+
+    .bold-cards {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 200px;
+    }
+
+    .bold-card {
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid #475569;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #e2e8f0;
+      transition: all 0.2s;
+    }
+
+    .bold-card:hover {
+      background: rgba(255, 107, 53, 0.2);
+      border-color: #ff6b35;
+    }
+
+    .bold-card-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .bold-card-meta {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    /* ===== 시안 3: PLAYFUL ===== */
+    .playful-preview {
+      background: #ede9e4;
+      padding: 28px;
+      min-height: 450px;
+    }
+
+    .playful-header {
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 4px dashed #ff6b9d;
+    }
+
+    .playful-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #2d3436;
+      margin-bottom: 4px;
+    }
+
+    .playful-meta {
+      font-size: 12px;
+      color: #636e72;
+    }
+
+    .playful-goal {
+      background: white;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(255, 107, 157, 0.15);
+      border: 2px solid #ff6b9d;
+    }
+
+    .playful-goal-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      color: #2d3436;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .playful-goal-bar {
+      height: 8px;
+      background: #f5f6fa;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .playful-goal-progress {
+      height: 100%;
+      width: 47%;
+      background: linear-gradient(90deg, #ff6b9d 0%, #c44569 100%);
+      border-radius: 4px;
+    }
+
+    .playful-goal-meta {
+      font-size: 11px;
+      color: #636e72;
+    }
+
+    .playful-kanban {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .playful-column {
+      background: white;
+      border-radius: 16px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .playful-column-header {
+      padding: 14px;
+      font-weight: 700;
+      font-size: 13px;
+      color: white;
+      border-bottom: 4px solid;
+    }
+
+    .playful-column:nth-child(1) .playful-column-header {
+      background: #a8d8ea;
+      color: #2d3436;
+      border-bottom-color: #0077be;
+    }
+
+    .playful-column:nth-child(2) .playful-column-header {
+      background: #ffb7c5;
+      color: #2d3436;
+      border-bottom-color: #ff6b9d;
+    }
+
+    .playful-column:nth-child(3) .playful-column-header {
+      background: #c1fba4;
+      color: #2d3436;
+      border-bottom-color: #7cb342;
+    }
+
+    .playful-cards {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 200px;
+    }
+
+    .playful-card {
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #2d3436;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .playful-card:hover {
+      border-color: #ff6b9d;
+      box-shadow: 0 4px 12px rgba(255, 107, 157, 0.2);
+    }
+
+    .playful-card-emoji {
+      font-size: 16px;
+      margin-right: 6px;
+    }
+
+    /* 특징 섹션 */
+    .chars-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .char {
+      padding: 12px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .char strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #333;
+    }
+
+    .char.strength {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .char.weakness {
+      background: #ffe0e6;
+      color: #c62828;
+    }
+
+    @media (max-width: 1024px) {
+      .specs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .minimal-kanban,
+      .bold-kanban,
+      .playful-kanban {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 새로운 디자인 3가지</h1>
+    <div class="intro">
+      <p>완전히 다른 방향으로 재설계 — Minimal · Bold · Playful</p>
+      <p style="font-size: 12px; margin-top: 8px; color: #999;">이전의 Warm/Studio/Focus와는 완전히 다른 시각</p>
+    </div>
+
+    <!-- ===== 시안 1: MINIMAL ===== -->
+    <div class="mockup-section">
+      <div class="mockup-title">1. Minimal</div>
+      <div class="mockup-subtitle">극도의 단순함, 검은색과 흰색, 정보 중심</div>
+
+      <div class="specs">
+        <div class="spec">
+          <strong>색상</strong>
+          <span>검은색 · 흰색 · 회색만</span>
+        </div>
+        <div class="spec">
+          <strong>철학</strong>
+          <span>"가장 essential한 것만"</span>
+        </div>
+        <div class="spec">
+          <strong>강점</strong>
+          <span>정보 명확 · 고급스러움</span>
+        </div>
+        <div class="spec">
+          <strong>추천</strong>
+          <span>데스크톱 중심</span>
+        </div>
+      </div>
+
+      <div class="preview minimal-preview">
+        <div class="minimal-header">
+          <div class="minimal-title">TASKS</div>
+          <div class="minimal-meta">Team Dashboard</div>
+        </div>
+
+        <div class="minimal-goal">
+          <div class="minimal-goal-text">Weekly Target: 30 tasks</div>
+          <div class="minimal-goal-bar"></div>
+          <div class="minimal-goal-meta">14 / 30 COMPLETED · 3 DAYS</div>
+        </div>
+
+        <div class="minimal-kanban">
+          <div class="minimal-column">
+            <div class="minimal-column-header">📋 TODO</div>
+            <div class="minimal-cards">
+              <div class="minimal-card">Project A Requirements</div>
+              <div class="minimal-card">Critical Bug Fix</div>
+            </div>
+          </div>
+
+          <div class="minimal-column">
+            <div class="minimal-column-header">⏳ DOING</div>
+            <div class="minimal-cards">
+              <div class="minimal-card">Database Optimization</div>
+              <div class="minimal-card">UI Components</div>
+            </div>
+          </div>
+
+          <div class="minimal-column">
+            <div class="minimal-column-header">✓ DONE</div>
+            <div class="minimal-cards">
+              <div class="minimal-card">Login Feature</div>
+              <div class="minimal-card">API Integration</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chars-section">
+        <div class="char strength">
+          <strong>✓ 강점</strong>
+          정보 가시성 최고 · 고급스러움 · 방해 요소 없음 · 전문성
+        </div>
+        <div class="char weakness">
+          <strong>△ 약점</strong>
+          팀 협업 느낌 약함 · 따뜻함 없음 · 모바일에선 답답할 수 있음
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 시안 2: BOLD ===== -->
+    <div class="mockup-section">
+      <div class="mockup-title">2. Bold</div>
+      <div class="mockup-subtitle">어두운 배경, 네온 accent, 강렬한 비주얼</div>
+
+      <div class="specs">
+        <div class="spec">
+          <strong>색상</strong>
+          <span>어두운 배경 · 네온 오렌지/옐로우</span>
+        </div>
+        <div class="spec">
+          <strong>철학</strong>
+          <span>"현대적이고 강렬한"</span>
+        </div>
+        <div class="spec">
+          <strong>강점</strong>
+          <span>모던함 · 시각적 임팩트</span>
+        </div>
+        <div class="spec">
+          <strong>추천</strong>
+          <span>야간 사용 · 현대적 팀</span>
+        </div>
+      </div>
+
+      <div class="preview bold-preview">
+        <div class="bold-header">
+          <div class="bold-title">🔥 Team Dashboard</div>
+          <div class="bold-meta">Monday · 9:30 AM</div>
+        </div>
+
+        <div class="bold-goal">
+          <div class="bold-goal-text">🎯 Weekly Goal: 30 tasks</div>
+          <div class="bold-goal-bar">
+            <div class="bold-goal-progress"></div>
+          </div>
+          <div class="bold-goal-meta">14/30 done · 3 days left</div>
+        </div>
+
+        <div class="bold-kanban">
+          <div class="bold-column">
+            <div class="bold-column-header">📋 TO DO (5)</div>
+            <div class="bold-cards">
+              <div class="bold-card">
+                <div class="bold-card-title">Project A Requirements</div>
+                <div class="bold-card-meta">Due Friday</div>
+              </div>
+              <div class="bold-card">
+                <div class="bold-card-title">Critical Bug</div>
+                <div class="bold-card-meta">Due Tomorrow</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bold-column">
+            <div class="bold-column-header">⏳ IN PROGRESS (3)</div>
+            <div class="bold-cards">
+              <div class="bold-card">
+                <div class="bold-card-title">DB Performance</div>
+                <div class="bold-card-meta">Kim Dev · 50%</div>
+              </div>
+              <div class="bold-card">
+                <div class="bold-card-title">UI Components</div>
+                <div class="bold-card-meta">Lee Design</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bold-column">
+            <div class="bold-column-header">✅ DONE (6)</div>
+            <div class="bold-cards">
+              <div class="bold-card">
+                <div class="bold-card-title">Login Complete</div>
+                <div class="bold-card-meta">Last week</div>
+              </div>
+              <div class="bold-card">
+                <div class="bold-card-title">API Integration</div>
+                <div class="bold-card-meta">Last week</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chars-section">
+        <div class="char strength">
+          <strong>✓ 강점</strong>
+          강렬한 임팩트 · 모던함 · 야간 사용 최적 · 눈에 띔
+        </div>
+        <div class="char weakness">
+          <strong>△ 약점</strong>
+          과할 수 있음 · 가독성이 약할 수 있음 · 팀 협업 느낌 약함
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 시안 3: PLAYFUL ===== -->
+    <div class="mockup-section">
+      <div class="mockup-title">3. Playful</div>
+      <div class="mockup-subtitle">파스텔 배경, 둥근 모서리, 친근하고 즐거운</div>
+
+      <div class="specs">
+        <div class="spec">
+          <strong>색상</strong>
+          <span>따뜻한 크림 · 파스텔 · 생생한 포인트</span>
+        </div>
+        <div class="spec">
+          <strong>철학</strong>
+          <span>"일하는 게 즐거워"</span>
+        </div>
+        <div class="spec">
+          <strong>강점</strong>
+          <span>친근함 · 즐거움 · 모바일 좋음</span>
+        </div>
+        <div class="spec">
+          <strong>추천</strong>
+          <span>모든 팀원</span>
+        </div>
+      </div>
+
+      <div class="preview playful-preview">
+        <div class="playful-header">
+          <div class="playful-title">✨ 팀의 할일</div>
+          <div class="playful-meta">월요일 · 오늘의 목표</div>
+        </div>
+
+        <div class="playful-goal">
+          <div class="playful-goal-text">🎯 이번 주 팀 목표: 30개</div>
+          <div class="playful-goal-bar">
+            <div class="playful-goal-progress"></div>
+          </div>
+          <div class="playful-goal-meta">14개 완료 · 3일 남음 · 화이팅! 💪</div>
+        </div>
+
+        <div class="playful-kanban">
+          <div class="playful-column">
+            <div class="playful-column-header">📋 할 일 (5)</div>
+            <div class="playful-cards">
+              <div class="playful-card">
+                <span class="playful-card-emoji">📌</span>프로젝트 A 요구사항
+              </div>
+              <div class="playful-card">
+                <span class="playful-card-emoji">🔥</span>급한 버그 대응
+              </div>
+              <div class="playful-card">
+                <span class="playful-card-emoji">⚡</span>성능 최적화
+              </div>
+            </div>
+          </div>
+
+          <div class="playful-column">
+            <div class="playful-column-header">⏳ 진행 중 (3)</div>
+            <div class="playful-cards">
+              <div class="playful-card">
+                <span class="playful-card-emoji">💻</span>DB 최적화 (50%)
+              </div>
+              <div class="playful-card">
+                <span class="playful-card-emoji">🎨</span>UI 컴포넌트
+              </div>
+              <div class="playful-card">
+                <span class="playful-card-emoji">🔌</span>API 통합 (30%)
+              </div>
+            </div>
+          </div>
+
+          <div class="playful-column">
+            <div class="playful-column-header">✅ 완료 (6)</div>
+            <div class="playful-cards">
+              <div class="playful-card">
+                <span class="playful-card-emoji">🎉</span>로그인 기능
+              </div>
+              <div class="playful-card">
+                <span class="playful-card-emoji">🚀</span>API 연동
+              </div>
+              <div class="playful-card">
+                <span class="playful-card-emoji">✨</span>문서화
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chars-section">
+        <div class="char strength">
+          <strong>✓ 강점</strong>
+          친근하고 따뜻함 · 모바일 최적 · 즐거운 분위기 · 동기부여
+        </div>
+        <div class="char weakness">
+          <strong>△ 약점</strong>
+          정보 계층 약할 수 있음 · 전문성 낮음 · 데스크톱에선 너무 달콤할 수 있음
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="background: white; border-radius: 16px; padding: 40px; text-align: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+      <h2 style="font-family: 'Poppins', sans-serif; font-size: 24px; margin-bottom: 16px;">어떤 방향이 좋으신가요?</h2>
+      <p style="color: #666; line-height: 1.8; margin-bottom: 16px;">
+        <strong>Minimal</strong> (극도의 단순함) ·
+        <strong>Bold</strong> (강렬한 현대성) ·
+        <strong>Playful</strong> (친근한 즐거움)
+      </p>
+      <p style="color: #999; font-size: 12px;">또는 여러 시안을 섞은 조합도 가능합니다!</p>
+    </div>
+
+  </div>
+</body>
+</html>
